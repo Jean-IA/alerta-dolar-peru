@@ -9,9 +9,11 @@ TEMA = os.environ["NTFY_TOPIC"]
 ARCHIVO = "estado.json"
 
 def consultar_dolar():
-    url = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=PEN"
+    url = "https://api.frankfurter.app/latest?from=USD&to=PEN"
+
     with urllib.request.urlopen(url, timeout=20) as respuesta:
         datos = json.load(respuesta)
+
     return float(datos["rates"]["PEN"]), datos["date"]
 
 def enviar_alerta(precio, fecha):
