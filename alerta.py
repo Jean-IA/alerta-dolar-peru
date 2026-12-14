@@ -42,12 +42,12 @@ def enviar_alerta(precio, fecha):
 
 
 def enviar_reporte_diario(precio, fecha):
-tema = os.environ["NTFY_TOPIC"]
-mensaje = f"REPORTE DIARIO REXTIE\nVenta USD/PEN: S/ {precio:.4f}\nUmbral: S/ {UMBRAL:.2f}\nVigencia: {fecha}"
-url = f"https://ntfy.sh/{tema}"
-solicitud = urllib.request.Request(url, data=mensaje.encode("utf-8"), method="POST")
-with urllib.request.urlopen(solicitud, timeout=20) as respuesta:
-print("Reporte diario enviado:", respuesta.status)
+    tema = os.environ["NTFY_TOPIC"]
+    mensaje = f"REPORTE DIARIO REXTIE\nVenta USD/PEN: S/ {precio:.4f}\nUmbral: S/ {UMBRAL:.2f}\nVigencia: {fecha}"
+    url = f"https://ntfy.sh/{tema}"
+    solicitud = urllib.request.Request(url, data=mensaje.encode("utf-8"), method="POST")
+    with urllib.request.urlopen(solicitud, timeout=20) as respuesta:
+        print("Reporte diario enviado:", respuesta.status)
 
 
 def ejecutar():
