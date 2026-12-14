@@ -4,7 +4,7 @@ import urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-UMBRAL = 10.40
+UMBRAL = 3.40
 TEMA = os.environ["NTFY_TOPIC"]
 ARCHIVO = "estado.json"
 
