@@ -53,9 +53,11 @@ print("Reporte diario enviado:", respuesta.status)
 def ejecutar():
     precio, fecha = consultar_dolar()
 
-if os.environ.get("REPORTE_DIARIO") == "1":
-enviar_reporte_diario(precio, fecha)   
-return
+    from zoneinfo import ZoneInfo
+    ahora = datetime.now(ZoneInfo("America/Lima"))
+    if os.environ.get("REPORTE_DIARIO") == "1":
+        enviar_reporte_diario(precio, fecha)   
+        return
     
     try:
         with open(ARCHIVO, encoding="utf-8") as archivo:
