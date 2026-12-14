@@ -9,20 +9,17 @@ TEMA = os.environ["NTFY_TOPIC"]
 ARCHIVO = "estado.json"
 
 def consultar_dolar():
-    url = "https://open.er-api.com/v6/latest/USD"
+    url = "https://app.rextie.com/api/v1/fxrates/rate/?origin=home"
 
-    with urllib.request.urlopen(url, timeout=20) as respuesta:
-        datos = json.load(respuesta)
+    solicitud = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
 
-    if datos.get("result") != "success":
-        raise ValueError("La API no devolvió una respuesta válida")
+    with urllib.request.urlopen(solicitud, timeout=20) as respuesta:
 
-    precio = float(datos["rates"]["PEN"])
+    datos = json.load(respuesta)
 
-    fecha = datetime.fromtimestamp(
-        datos["time_last_update_unix"],
-        tz=ZoneInfo("America/Lima")
-    ).strftime("%Y-%m-%d %H:%M")
+    precio = float(datos["fx_rate_sell_without_promo"])
+
+    fecha = datos["valid_until"]
 
     return precio, fecha
 
