@@ -15,7 +15,7 @@ def consultar_dolar():
 
     with urllib.request.urlopen(solicitud, timeout=20) as respuesta:
 
-    datos = json.load(respuesta)
+        datos = json.load(respuesta)
 
     precio = float(datos["fx_rate_sell_without_promo"])
 
