@@ -11,7 +11,7 @@ ARCHIVO = "estado.json"
 def consultar_dolar():
     url = "https://app.rextie.com/api/v1/fxrates/rate/?origin=home"
 
-    solicitud = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    solicitud = urllib.request.Request(url, data=b"{}", headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json", "Content-Type": "application/json"}, method="POST")
 
     with urllib.request.urlopen(solicitud, timeout=20) as respuesta:
 
