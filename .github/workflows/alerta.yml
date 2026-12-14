@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   verificar:
+    if: github.event_name != 'schedule' || github.event.schedule == '*/15 * * * *'
     runs-on: ubuntu-latest
 
     steps:
@@ -41,3 +42,17 @@ jobs:
               git push
             fi
           fi
+
+  reporte_diario:
+    if: github.event_name == 'schedule' && github.event.schedule == '0 14 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Enviar reporte diario
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          REPORTE_DIARIO: "1"
+        run: python alerta.py
