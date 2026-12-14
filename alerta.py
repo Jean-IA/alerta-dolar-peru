@@ -9,12 +9,22 @@ TEMA = os.environ["NTFY_TOPIC"]
 ARCHIVO = "estado.json"
 
 def consultar_dolar():
-    url = "https://api.frankfurter.app/latest?from=USD&to=PEN"
+    url = "https://open.er-api.com/v6/latest/USD"
 
     with urllib.request.urlopen(url, timeout=20) as respuesta:
         datos = json.load(respuesta)
 
-    return float(datos["rates"]["PEN"]), datos["date"]
+    if datos.get("result") != "success":
+        raise ValueError("La API no devolvió una respuesta válida")
+
+    precio = float(datos["rates"]["PEN"])
+
+    fecha = datetime.fromtimestamp(
+        datos["time_last_update_unix"],
+        tz=ZoneInfo("America/Lima")
+    ).strftime("%Y-%m-%d %H:%M")
+
+    return precio, fecha
 
 def enviar_alerta(precio, fecha):
     mensaje = (
